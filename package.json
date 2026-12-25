@@ -7,7 +7,7 @@
     "dev": "nodemon --watch src --ext ts --exec ts-node src/server.ts --legacy-watch",
     "build": "tsc",
     "start": "node dist/src/server.js",
-    "lint": "eslint src/**/*.ts"
+    "lint": "eslint src"
   },
   "keywords": [],
   "author": "",

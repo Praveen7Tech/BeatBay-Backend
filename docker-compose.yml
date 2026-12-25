@@ -1,27 +1,41 @@
-
 services:
-  # The Node.js application service
-  app:
-    build: .
+  backend:
+    image: praveen7dock/beatbay-backend:${IMAGE_TAG:-latest}
+    container_name: beatbay-api
+    restart: unless-stopped
+    env_file:
+      - .env
     ports:
-      - '5000:5000'
-    volumes:
-      - .:/usr/src/app
-    command: npm run dev
-
+      - "127.0.0.1:5000:5000"
     depends_on:
-      - redis
-    environment:
-      # This is how the app connects to the Redis service
-      REDIS_URL: redis://redis:6379
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('net').connect(5000,'127.0.0.1').on('connect',()=>process.exit(0)).on('error',()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - beatbay-network
 
-  # The Redis service
   redis:
-    image: 'redis:7.2-alpine'
-    ports:
-      - '16379:6379'
+    image: redis:7-alpine
+    container_name: beatbay-redis
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     volumes:
-      - redis-data:/data
+      - redis_data:/data
+    networks:
+      - beatbay-network
+
+networks:
+  beatbay-network:
+    driver: bridge
 
 volumes:
-  redis-data:
+  redis_data:

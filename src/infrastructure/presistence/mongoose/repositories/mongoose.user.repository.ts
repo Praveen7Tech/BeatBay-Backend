@@ -1,3 +1,4 @@
+import { literalSearchPattern } from "../../../utils/literalSearchPattern";
 import { IUserRepository } from '../../../../domain/repositories/user.repository';
 import { User } from '../../../../domain/entities/user.entity';
 import { UserModel } from '../models/user.model';
@@ -190,7 +191,7 @@ export class userRepository implements IUserRepository {
 
   async searchByName(query: string): Promise<User[] | null> {
       const users = await UserModel.find(
-        {name: {$regex: new RegExp(query, 'i')}}
+        {name: {$regex: literalSearchPattern(query)}}
       ) 
       .limit(10)
       .lean().exec()

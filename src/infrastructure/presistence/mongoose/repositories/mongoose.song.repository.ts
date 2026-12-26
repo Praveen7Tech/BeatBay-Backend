@@ -80,11 +80,12 @@ export class MongooseSongRepository implements ISongRepository{
         return songs as SongNew[];
     }
 
-    async getAllSongs(page: number, limit: number, query?: string): Promise<{songs: SongNew[], total: number}> {
+    async getAllSongs(page: number, limit: number, query?: string, id?: string): Promise<{songs: SongNew[], total: number}> {
     const skip: number = (page - 1) * limit;
     
     // type-safe filter object using the Song interface
      const filter: FilterQuery<Song> = { status: true };
+        if (id) filter._id = id;
 
         if (query) {
             filter.$or = [

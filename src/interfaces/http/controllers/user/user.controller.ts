@@ -133,6 +133,34 @@ export class UserController{
         }
     }
 
+    // Public catalog responses contain display metadata only, never playback URLs.
+    publicCatalog = async (req: Request, res: Response, next: NextFunction) => {
+        try {
+            const { type } = req.params;
+            const { id, q = "" } = req.query;
+            const page = Number(req.query.page ?? 1);
+            const limit = Number(req.query.limit ?? 12);
+            if ((type !== "songs" && type !== "albums") ||
+                (id !== undefined && (typeof id !== "string" || !/^[a-f0-9]{24}$/i.test(id))) ||
+                typeof q !== "string" || q.length > 100 ||
+                !Number.isInteger(page) || page < 1 || page > 100000 ||
+                !Number.isInteger(limit) || limit < 1 || limit > 24) {
+                return res.status(StatusCode.BAD_REQUEST).json({ message: "Invalid catalog request" });
+            }
+
+            const search = q.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            const result = type === "songs"
+                ? await this._fetchAllSongsUsecase.execute(page, limit, search, id)
+                : await this._fetchallAlbumsUsecase.execute(page, limit, search, { id });
+            const docs = result.docs.map(({ id, title, artistName, coverImageUrl }) => ({
+                id, title, artistName, coverImageUrl
+            }));
+            return res.json({ docs, totalPages: result.totalPages });
+        } catch (error) {
+            next(error);
+        }
+    }
+
     fetchSongs = async(req:AuthRequest, res:Response, next: NextFunction) =>{
         try {
             if(!req.user?.id){

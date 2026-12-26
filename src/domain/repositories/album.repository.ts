@@ -21,7 +21,7 @@ export interface IAlbumRepository{
     updateSongTitleInAlbums(songId: string, newTitle: string, session: ClientSession): Promise<void>
     removeSongTitleFromAllAlbums(songTitle: string, session: ClientSession): Promise<void>
 
-    getAllAlbum(page: number, limit: number, query?: string): Promise<PaginaterAlbumResult>
+    getAllAlbum(page: number, limit: number, query?: string, catalog?: { id?: string }): Promise<PaginaterAlbumResult>
     admingetAllAlbums(params: GetAllAlbumsRequest): Promise<PaginaterAlbumResult>;
     adminFindById(id: string): Promise<AlbumWithSongs | null>
     updateStatus(id: string, status: boolean): Promise<Album | null>

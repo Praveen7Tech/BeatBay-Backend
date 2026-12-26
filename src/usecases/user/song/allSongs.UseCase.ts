@@ -10,8 +10,8 @@ export class FetchAllSongsUsecase implements IFetchAllSongsUsecase{
         private readonly _awsStorageService: IAWSS3StorageService
     ) {}
 
-    async execute(page: number, limit: number, query?: string): Promise<PaginatedResponseDTO<SongListDTO>> {
-        const { songs, total } = await this._mongooseSongRepository.getAllSongs(page, limit, query);
+    async execute(page: number, limit: number, query?: string, id?: string): Promise<PaginatedResponseDTO<SongListDTO>> {
+        const { songs, total } = await this._mongooseSongRepository.getAllSongs(page, limit, query, id);
 
         const songWithUrl = await Promise.all(
             songs.map(async (song)=>{

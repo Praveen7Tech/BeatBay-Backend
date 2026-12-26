@@ -96,11 +96,15 @@ export class MongooseAlbumRepository implements IAlbumRepository {
         ).exec()
     }
 
-    async getAllAlbum(page: number, limit: number, query?: string): Promise<PaginaterAlbumResult> {
+    async getAllAlbum(page: number, limit: number, query?: string, catalog?: { id?: string }): Promise<PaginaterAlbumResult> {
         const skip = (page - 1) * limit;
         
         // Search filter 
-        const filter = query ? { title: { $regex: query, $options: 'i' } } : {};
+        const filter: FilterQuery<Album> = query ? { title: { $regex: query, $options: 'i' } } : {};
+        if (catalog) {
+            filter.isActive = true;
+            if (catalog.id) filter._id = catalog.id;
+        }
 
         const [albums, total] = await Promise.all([
             AlbumModel.find(filter).skip(skip).limit(limit).lean().exec(),

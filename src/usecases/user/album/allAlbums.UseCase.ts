@@ -7,9 +7,9 @@ import { IFetchAllAlbumsUsecase } from "../../../application/interfaces/usecase/
 export class FetchAllAlbumsUsecase implements IFetchAllAlbumsUsecase{
     constructor(private readonly _albumRepository: IAlbumRepository) {}
 
-    async execute(page: number,limit: number,query?: string): Promise<PaginatedResponseDTO<AlbumListDTO>> {
+    async execute(page: number,limit: number,query?: string, catalog?: { id?: string }): Promise<PaginatedResponseDTO<AlbumListDTO>> {
 
-        const { albums, total } = await this._albumRepository.getAllAlbum(page, limit, query);
+        const { albums, total } = await this._albumRepository.getAllAlbum(page, limit, query, catalog);
 
         const album = AlbumMapper.toAlbumListDTOs(albums)
         return {

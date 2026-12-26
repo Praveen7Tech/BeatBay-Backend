@@ -10,6 +10,8 @@ export default (container: AwilixContainer): Router=> {
     const router = Router()
     const userController = container.resolve<UserController>('userController')
 
+    router.get('/catalog/:type', userController.publicCatalog)
+
     router.use(authMiddleware,authorizeRoles("user"), statusCheckMiddleware)
 
     router.put('/edit-profile', uploadImage.single("profileImage"), userController.editProfile)

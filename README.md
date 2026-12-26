@@ -28,17 +28,30 @@ This repository powers the React client with an Express API, live rooms, backgro
 
 ## Private Room
 
-![BeatBay Private Room with Asha hosting, Ravi listening, and three tracks in the shared queue](docs/images/private-room.png)
+**One host, two guests, one queue.** Asha controls playback, Ravi adds the next track and Nila joins partway through. Each listener keeps their own library. The room shares the listening position and queue.
 
-*Actual room component rendered with fictional accounts, tracks and sample artwork.*
+[![Asha hosting Ravi and Nila with 12 songs in Up next and Friends Activity on the right](docs/images/host.png)](docs/ROOM_WALKTHROUGH.md)
 
-### Try a room with two people
+**[Explore the full three-person walkthrough →](docs/ROOM_WALKTHROUGH.md)** · [Original session screenshots](docs/ROOM_WALKTHROUGH.md#original-session)
 
-1. Open two browser profiles or devices. Sign in as **Asha** and **Ravi** using the two listener accounts below. Have them follow each other and stay online.
-2. Asha opens **Private Room** and invites Ravi from the friends list. Ravi accepts the invitation. Both should appear under **In the room**.
-3. Choose **Add song**, search for a track and add it. Have Ravi add another. Both screens should show the same **Up next** queue.
-4. Asha presses **Play** and seeks to 1:18. Ravi should hear the same section. If the browser blocks autoplay, Ravi can select **Tap to sync playback**.
-5. Try playing a different song from Home. Personal playback stays locked while the room is active. When Ravi leaves, Asha can continue. When the host leaves, the room ends.
+| Asha sends two invitations | Ravi accepts or declines |
+| --- | --- |
+| ![Two invites marked Sent](docs/images/sent.png) | ![Incoming invitation with accept and decline buttons](docs/images/ravi-accept.png) |
+
+| Try it | What to look for |
+| --- | --- |
+| [Add a song](docs/images/search.png) | Search by artist, press Enter and select **Add**. Everyone sees the updated queue. |
+| [Compare Ravi’s player](docs/images/ravi-room.png) | Guests can add songs. The host controls playback and seeking. |
+| [Sync Nila’s player](docs/images/nila-sync.png) | If autoplay is blocked, select **Tap to sync playback**. |
+| [Go back Home](docs/images/nila-browse.png) | The active room stays visible. Personal playback remains locked. |
+| [Remove a guest](docs/images/remove.png) | The host uses × under **In the room**. The × under **Up next** removes a song. |
+| [Start another room](docs/images/nila-new.png) | After leaving, invite a different online friend. |
+
+*The walkthrough pairs original session captures with staged views of the actual components. The three listeners, covers and libraries are demo data. See the [catalog references](docs/ROOM_WALKTHROUGH.md#catalog-references) for release credits.*
+
+### Reproduce the demo
+
+Use two separate browser profiles or devices with the [demo accounts](#demo-accounts). Have the listeners follow each other, then open **Private Room** and select **Invite**. A third listener account is optional for Nila’s perspective. [See the smaller two-listener example](docs/images/private-room.png).
 
 ### How synchronization works
 
@@ -67,6 +80,16 @@ sequenceDiagram
 Socket.IO carries player state. Each browser loads the media itself. For a playing track, the client adds the elapsed time since the last update to the reported position. A paused track keeps its saved position. Network delay and browser autoplay rules can affect alignment.
 
 Start with the [event registry](src/interfaces/socket/config/registerSocketHandler.ts), [room controller](src/interfaces/socket/controller/roomController.ts) and [room use cases](src/usecases/user/private-room). The client presents host controls. Before a public rollout, verify socket identity, membership and host permissions on every privileged event.
+
+## From an upload to a notification
+
+![BullMQ](https://img.shields.io/badge/BullMQ-Redis%20jobs-C4302B) ![Socket.IO](https://img.shields.io/badge/Socket.IO-Live%20events-111111?logo=socketdotio)
+
+1. After a [song upload](src/usecases/artist/song/uploadSong.useCase.ts), the [queue service](src/infrastructure/services/notification/bullmq.service.repository.ts) adds a `send_to_fans` job to the Redis-backed `fan_notifications` queue. The request does not need to iterate over every follower.
+2. The [BullMQ worker](src/infrastructure/workers/notification.worker.ts) streams follower IDs. It emits a Socket.IO `notification_recieved` event to each follower’s user channel and writes notifications in batches of up to 1,000, including the final partial batch.
+3. Connected clients receive the live event. Stored records provide notification history. Room invites and membership events follow the [room controller](src/interfaces/socket/controller/roomController.ts) directly, separate from the fan queue.
+
+[See the listener’s notification panel](docs/images/alerts.png) · [Explore the React client](https://github.com/Praveen7Tech/BeatBay-Client)
 
 ## Demo accounts
 

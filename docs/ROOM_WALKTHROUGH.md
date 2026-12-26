@@ -21,9 +21,9 @@ Asha opens **Private Room** from Home. The **Invite friends** list shows mutual 
 
 ## 2. Build the queue
 
-Ravi chooses **Add song**, types an artist name, presses **Enter** and selects **Add** beside *Mental Manadhil*. The new track appears under **Up next** for everyone. A duplicate triggers a warning. The × beside a **song** removes that track from the room queue.
+Ravi chooses **Add song**, types **Ariana Grande**, presses **Enter** and selects **Add** beside *7 rings*. The new track appears under **Up next** for everyone. A duplicate triggers a warning. The × beside a **song** removes that track from the room queue.
 
-![The queue search shows A.R. Rahman tracks with cover cards, runtimes and Add buttons](images/search.png)
+![The queue search shows Ariana Grande tracks with cover cards, runtimes and Add buttons](images/search.png)
 
 A playlist belongs to one listener. The queue belongs to the room. Adding a song to a playlist does not automatically queue it for everyone.
 
@@ -31,7 +31,7 @@ A playlist belongs to one listener. The queue belongs to the room. Adding a song
 
 ### Asha · host
 
-Asha starts *Nenjukkul Peidhidum* and seeks to **1:18**. Compare the active player, queue count and three members with Ravi’s screen. Asha has previous, play/pause, next and seek controls, plus a remove button beside each guest.
+Asha starts Justin Bieber’s *Sorry* and seeks to **1:18**. Compare the active player, queue count and three members with Ravi’s screen. Asha has previous, play/pause, next and seek controls, plus a remove button beside each guest.
 
 ![Asha controls playback with Ravi and Nila in the room and 12 songs queued](images/host.png)
 
@@ -61,11 +61,11 @@ Each account retains its own playlists, followed artists and song cards. These v
 
 | Listener | Home with releases and albums | Personal playlist |
 | --- | --- | --- |
-| Asha | [Browse Asha’s Home](images/asha-home.png) | [Chennai Nights](images/playlist.png) |
-| Ravi | [Browse Ravi’s Home](images/ravi-home.png) | [Tamil Favourites](images/ravi-playlist.png) |
+| Asha | [Browse Asha’s Home](images/asha-home.png) | [Global Hits](images/playlist.png) |
+| Ravi | [Browse Ravi’s Home](images/ravi-home.png) | [Pop Essentials](images/ravi-playlist.png) |
 | Nila | [Browse Nila’s Home](images/nila-home.png) | [After Hours](images/nila-playlist.png) |
 
-![Chennai Nights playlist with twelve Tamil songs, artist credits, cover tiles and durations](images/playlist.png)
+![Global Hits playlist with twelve pop and Tamil songs, artist credits, cover tiles and durations](images/playlist.png)
 
 ## 5. Remove a guest or end the room
 
@@ -75,7 +75,7 @@ Each account retains its own playlists, followed artists and song cards. These v
 - **Leave as a guest.** Ravi can choose **Leave** independently. This releases his personal player.
 - **End the session.** When Asha leaves as host, the room closes for everyone.
 
-In the example below Asha has removed Nila, then skipped to *Mental Manadhil*. The member count drops from three to two. Removing a listener alone does not skip the track.
+In the example below Asha has removed Nila, then skipped to *7 rings*. The member count drops from three to two. Removing a listener alone does not skip the track.
 
 ![Asha and Ravi remain in Chill Vibes with two listeners and the next track selected](images/after.png)
 
@@ -99,6 +99,15 @@ These are unmodified captures from the two-account BeatBay session. They use the
 
 ### Catalog references
 
-Title and credit references on Apple Music include [Vaaranam Aayiram](https://music.apple.com/pe/album/vaaranam-aayiram-original-motion-picture-soundtrack/293939954?l=en), [O Kadhal Kanmani](https://music.apple.com/us/album/o-kadhal-kanmani-original-motion-picture-soundtrack/980176945), [New York Nagaram](https://music.apple.com/us/song/1706006714), [Munbe Vaa](https://music.apple.com/us/song/1706006701) and [Harris Jayaraj’s soundtrack collection](https://music.apple.com/us/album/20-biggest-hits-harris-jayaraj-vol-1/1236091573). The examples contain no audio files.
+The example queue mixes English pop with Tamil film music. Each card shows one primary artist or composer. Explore the full credits on Apple Music.
+
+| Artist or composer | Examples in the walkthrough |
+| --- | --- |
+| Justin Bieber | [Sorry](https://music.apple.com/us/song/1440826320) · [Love Yourself](https://music.apple.com/us/song/1049605634) |
+| Ariana Grande | [7 rings](https://music.apple.com/us/song/1544323619) · [thank u, next](https://music.apple.com/us/album/thank-u-next/1450330588) · [positions](https://music.apple.com/us/song/1553953912) |
+| Anirudh Ravichander | [Why This Kolaveri Di? from 3, sung by Dhanush](https://music.apple.com/us/album/3-original-soundtrack/490980545) · [Hukum from Jailer](https://music.apple.com/us/album/jailer-original-motion-picture-soundtrack/1699735063) |
+| A.R. Rahman | [New York Nagaram](https://music.apple.com/us/song/1706006714) · [Mental Manadhil](https://music.apple.com/us/album/o-kadhal-kanmani-original-motion-picture-soundtrack/980176945) · [Munbe Vaa](https://music.apple.com/us/song/1706006701) |
+
+Artist names and titles illustrate the interface. The notifications are fictional and the examples contain no audio files.
 
 [Back to the project guide](../README.md#private-room)

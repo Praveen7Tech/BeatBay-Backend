@@ -28,7 +28,7 @@ This repository powers the React client with an Express API, live rooms, backgro
 
 ## Private Room
 
-**One host, two guests, one queue.** Asha controls playback, Ravi adds the next track and Nila joins partway through. Each listener keeps their own library. The room shares the listening position and queue.
+**One host, two guests, one queue.** Asha plays Justin Bieber’s *Sorry*, Ravi adds Ariana Grande’s *7 rings* and Nila joins partway through. Each listener keeps their own library. The room shares the listening position and queue.
 
 [![Asha hosting Ravi and Nila with 12 songs in Up next and Friends Activity on the right](docs/images/host.png)](docs/ROOM_WALKTHROUGH.md)
 
@@ -40,7 +40,7 @@ This repository powers the React client with an Express API, live rooms, backgro
 
 | Try it | What to look for |
 | --- | --- |
-| [Add a song](docs/images/search.png) | Search by artist, press Enter and select **Add**. Everyone sees the updated queue. |
+| [Add a song](docs/images/search.png) | Search for Ariana Grande, press Enter and select **Add**. Everyone sees the updated queue. |
 | [Compare Ravi’s player](docs/images/ravi-room.png) | Guests can add songs. The host controls playback and seeking. |
 | [Sync Nila’s player](docs/images/nila-sync.png) | If autoplay is blocked, select **Tap to sync playback**. |
 | [Go back Home](docs/images/nila-browse.png) | The active room stays visible. Personal playback remains locked. |
